@@ -249,7 +249,7 @@ body.fv header:not(#fv header),body.fv > main,body.fv > footer,body.fv .wa-f,bod
       <p class="hd">Lo que ofrecemos</p>
       <ul class="ul"><li><b>Pago por día</b>: cobras el mismo día por Yape</li><li>Servicios cerca de tu zona</li><li>Uniforme incluido</li><li>Clientes que nosotras conseguimos, sin que tengas que buscar</li></ul>
       <p class="hd">Requisitos</p>
-      <ul class="ul" style="margin:0"><li>Vivir en SJM, VMT o VES</li><li>DNI o carnet de extranjería vigente</li><li>RUC activo</li><li>Antecedentes policiales</li><li>Recibo de luz o agua de tu domicilio</li><li>2 referencias de trabajos anteriores</li><li>Aceptar las reglas del equipo</li></ul>
+      <ul class="ul" style="margin:0"><li>Vivir en SJM, VMT o VES</li><li>DNI o carnet de extranjería vigente</li><li>RUC activo</li><li>Certiadulto</li><li>Recibo de luz o agua de tu domicilio</li><li>2 referencias de trabajos anteriores</li><li>Aceptar las reglas del equipo</li></ul>
     </div>
     <div class="card app" id="fp">
       <h3>Postula con tu ficha en línea</h3>
@@ -323,7 +323,7 @@ body.fv header:not(#fv header),body.fv > main,body.fv > footer,body.fv .wa-f,bod
  <p class="note">Sube una foto o PDF de cada documento (máx. 10 MB c/u). Todos son obligatorios.</p>
  <div class="fu">
   <label>DNI / Carnet de extranjería – ambos lados, vigente * <small>(sube las 2 caras)</small><input type="file" name="f_dni" accept="image/*,application/pdf" multiple></label><div class="pvw" id="pv_f_dni"></div>
-  <label>Antecedentes policiales (vigencia 3 meses) *<input type="file" name="f_ant" accept="image/*,application/pdf"></label><div class="pvw" id="pv_f_ant"></div>
+  <label>Certiadulto *<input type="file" name="f_ant" accept="image/*,application/pdf"></label><div class="pvw" id="pv_f_ant"></div>
   <label>Recibo de luz/agua SJM (último mes) *<input type="file" name="f_rec" accept="image/*,application/pdf"></label><div class="pvw" id="pv_f_rec"></div>
   <label>Certificado de salud / Posta SJM *<input type="file" name="f_sal" accept="image/*,application/pdf"></label><div class="pvw" id="pv_f_sal"></div>
   <label>Foto cara + cuerpo entero (sin filtro) *<input type="file" name="f_foto" accept="image/*"></label><div class="pvw" id="pv_f_foto"></div>
@@ -429,7 +429,7 @@ function check(){
  if(all("disp").indexOf("Solo algunos días")>-1&&!val("dias"))return bad("dias","Indica qué días puedes trabajar.");
  if(val("aler")==="Sí"&&!val("alcual"))return bad("alcual","Indica a qué químico eres alérgica.");
  if(val("ext")==="Sí"){var X=["xperm","xver","xant"];for(var x=0;x<3;x++)if(!val(X[x]))return bad(X[x],"Completa la sección de extranjera.")}
- var FN=[["f_dni","DNI / Carnet de extranjería"],["f_ant","Antecedentes policiales"],["f_rec","Recibo de luz/agua"],["f_sal","Certificado de salud"],["f_foto","Foto cara + cuerpo"]];
+ var FN=[["f_dni","DNI / Carnet de extranjería"],["f_ant","Certiadulto"],["f_rec","Recibo de luz/agua"],["f_sal","Certificado de salud"],["f_foto","Foto cara + cuerpo"]];
  for(var k=0;k<FN.length;k++){var fl=el(FN[k][0]).files;if(!fl.length)return bad(FN[k][0],"Falta subir: "+FN[k][1]+".");for(var q=0;q<fl.length;q++)if(fl[q].size>10485760)return bad(FN[k][0],FN[k][1]+": el archivo supera 10 MB.")}
  if(el("f_dni").files.length<2&&el("f_dni").files[0].type!=="application/pdf")return bad("f_dni","Sube las 2 caras del DNI o carnet de extranjería (o un PDF con ambas).");
  var fi=val("firma");if(/\d/.test(fi)||!/[A-Za-zÁ-ú]{2,}\s+[A-Za-zÁ-ú]{2,}/.test(fi))return bad("firma","En la firma escribe tu nombre completo con letras (no números).");
@@ -443,7 +443,7 @@ function build(){
  var L=["*FICHA DE REGISTRO – MAMÁ PRO*","Mamás Pro Limpieza SJM","Fecha: "+hoy,"",
  "*1. DATOS PERSONALES*",line("Nombres y apellidos",val("nom")),line(val("tdoc")==="DNI"?"DNI":"Carnet de extranjería",val("doc")),line("Vencimiento",val("venc")),line("Edad",val("edad")),line("Celular/WhatsApp",val("cel")),line("Dirección",val("dir")),line("Zona",val("zona")==="Otra"?"Otra – "+val("zotra"):val("zona")),
  line("¿Tiene hijos?",val("hijos")+(val("hijos")==="Sí"?" | Edades: "+(val("hedad")||"-")+" | Los cuida: "+(val("hcuida")||"-"):"")),"",
- "*2. DOCUMENTOS*","• Cargados en la ficha: DNI/Carnet de extranjería ("+el("f_dni").files.length+" archivo/s), antecedentes, recibo, certificado de salud y foto. Los envío por este chat.",
+ "*2. DOCUMENTOS*","• Cargados en la ficha: DNI/Carnet de extranjería ("+el("f_dni").files.length+" archivo/s), Certiadulto, recibo, certificado de salud y foto. Los envío por este chat.",
  line("Ref 1",val("r1n")+" – Cel "+val("r1c")+" – ¿Trabajó? "+(val("r1t")||"-")+" – Nota: "+(val("r1o")||"-")),
  line("Ref 2",val("r2n")+" – Cel "+val("r2c")+" – ¿Trabajó? "+(val("r2t")||"-")+" – Nota: "+(val("r2o")||"-")),"",
  "*3. TIPO DE TRABAJO*",line("Acepta",all("tipo").join("; ")),line("Disponibilidad",all("disp").join("; ")+(val("dias")?" ("+val("dias")+")":"")),
@@ -519,7 +519,7 @@ async function makePdf(){
  row("Nombres y apellidos",val("nom"));row(val("tdoc")==="DNI"?"DNI":"Carnet de extranjería",val("doc"));row("Vencimiento del documento",val("venc"));row("Edad",val("edad")+" años");row("Celular / WhatsApp",val("cel"));row("RUC",val("ruc"));row("Dirección exacta SJM/VMT",val("dir"));
  row("Zona",val("zona")==="Otra"?"Otra - "+val("zotra"):val("zona"));row("¿Tiene hijos?",val("hijos")+(val("hijos")==="Sí"?" | Edades: "+(val("hedad")||"-")+" | Los cuida: "+(val("hcuida")||"-"):""));
  bar("2. Documentos y referencias");
- var FN=[["f_dni","DNI / Carnet de extranjería"],["f_ant","Antecedentes policiales"],["f_rec","Recibo de luz/agua SJM"],["f_sal","Certificado de salud / Posta"],["f_foto","Foto cara + cuerpo entero"]];
+ var FN=[["f_dni","DNI / Carnet de extranjería"],["f_ant","Certiadulto"],["f_rec","Recibo de luz/agua SJM"],["f_sal","Certificado de salud / Posta"],["f_foto","Foto cara + cuerpo entero"]];
  FN.forEach(function(d){row(d[1],"Adjunto ("+Array.prototype.map.call(el(d[0]).files,function(x){return x.name}).join(", ")+")")});
  row("Referencia 1",val("r1n")+" - Cel "+val("r1c")+" - ¿Trabajó? "+(val("r1t")||"-")+" - Nota: "+(val("r1o")||"-"));
  row("Referencia 2",val("r2n")+" - Cel "+val("r2c")+" - ¿Trabajó? "+(val("r2t")||"-")+" - Nota: "+(val("r2o")||"-"));
